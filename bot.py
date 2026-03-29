@@ -103,9 +103,9 @@ def get_stats():
     conn.close()
     return total, unique_users
 
-# ========== Генерация слотов ==========
+
 TIME_SLOTS = [
-    "18:00", "19:00", "20:00", "21:00", "22:00", "23:00", "00:00", "01:00", "02:00", "03:00"
+    "00:00", "01:00", "02:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"
 ]
 
 def get_available_slots(date):
@@ -123,7 +123,7 @@ def get_next_days(days=5):
         dates.append(date_obj.strftime("%Y-%m-%d"))
     return dates
 
-# ========== Команды ==========
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "🌟 *Добро пожаловать в самый важный бот! (потому что сделан Максимкой)*\n\n"
